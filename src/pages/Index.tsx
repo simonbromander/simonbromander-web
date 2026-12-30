@@ -149,6 +149,14 @@ const Index = () => {
       <section className="portfolio-section" aria-labelledby="tools-heading">
         <h2 id="tools-heading" className="section-heading">Tools and experiments</h2>
         <div className="project-row">
+          <img className="row-icon" src="/products/padmouse-icon.png" alt="" width="40" height="40" loading="lazy" />
+          <div>
+            <h3><a href="https://padmouse.brm.dev/" onClick={() => handleRecentClick('padmouse')}>PadMouse <ArrowUpRight aria-hidden="true" /></a></h3>
+            <p>A Mac menu bar app that turns a game controller into a mouse. Move the pointer with the left stick, scroll with the right, and hold Share to see what every button does.</p>
+            <a className="code-link" href="https://github.com/simonbromander/padmouse" target="_blank" rel="noopener noreferrer" onClick={() => handleRecentClick('padmouse-code')}>View the code<span className="sr-only"> for PadMouse</span><ArrowUpRight aria-hidden="true" /></a>
+          </div>
+        </div>
+        <div className="project-row">
           <span className="row-icon terminal-icon"><Terminal aria-hidden="true" /></span>
           <div><h3>Obsidian Claude</h3><p>An Obsidian plugin that brings an AI coding terminal into your notes. Work with code without leaving the context you are already thinking in.</p>
             <a className="code-link" href="https://github.com/simonbromander/obsidian-claude" target="_blank" rel="noopener noreferrer" onClick={() => handleRecentClick('obsidian-claude')}>View the code<span className="sr-only"> for Obsidian Claude</span><ArrowUpRight aria-hidden="true" /></a>
