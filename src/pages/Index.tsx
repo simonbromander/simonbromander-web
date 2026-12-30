@@ -13,6 +13,15 @@ const companies = [
 
 const selectedPosts = [
   {
+    slug: 'customer-conversations',
+    title: 'Talking to customers in the middle of the problem',
+    image: '/posts/customer-conversations.webp',
+    alt: 'A worker sanding a wall with a powered drywall sander',
+    quote: 'Automation makes the product more scalable, but understanding is still built person to person.',
+    url: 'https://se.linkedin.com/posts/simonbromander_n%C3%A4r-vi-lanserade-fintowers-nya-self-service-plattform-activity-7480507301817339904-jpNh',
+    reactions: null, comments: null, reposts: null,
+  },
+  {
     slug: 'vibe-prototyping',
     title: 'From 8+ hours to 45 minutes',
     image: '/posts/vibe-prototyping.webp',
@@ -20,15 +29,6 @@ const selectedPosts = [
     quote: 'My prototyping process has gone from 8+ hours in Figma to 45 minutes with Lovable, Claude and Cursor...',
     url: 'https://www.linkedin.com/feed/update/urn:li:activity:7310171388349222912/',
     reactions: 970, comments: 145, reposts: 47,
-  },
-  {
-    slug: 'teaching-prototyping',
-    title: 'Taking the workflow into the classroom',
-    image: '/posts/teaching-prototyping.webp',
-    alt: 'Vibe Prototyping Club illustration from the guest lecture post',
-    quote: 'We transformed simple grocery store filter wireframes into fully functional prototypes in minutes.',
-    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7313076397218967552/',
-    reactions: 251, comments: 19, reposts: 8,
   },
   {
     slug: 'career-transition',
@@ -56,11 +56,10 @@ const Index = () => {
     <Layout>
       <section className="portfolio-hero">
         <PortfolioMotion kind="hero" />
-        <h1>Designer<br />who ships.</h1>
-        <p className="hero-role">Product designer building and shipping at <a href="https://fintower.ai" onClick={() => handleCompanyClick('Fintower')}>Fintower</a></p>
+        <h1>I build products for accounting and finance, end to end.</h1>
+        <p className="hero-role">Product and UX Lead at <a href="https://fintower.ai" onClick={() => handleCompanyClick('Fintower')}>Fintower</a>. Founder of Bromander Studio.</p>
         <div className="hero-description">
-          <p>10+ years building B2B SaaS products.</p>
-          <p>I turn customer problems into products people can use.</p>
+          <p>At Fintower we build an AI platform for accounting firms. It handles the routine work across all their clients, so the accountants can focus on advice. I own the work from customer problem to shipped product: requirements, design, building and follow-up. 10+ years in B2B SaaS.</p>
           <p className="personal-note">Based on Sweden’s west coast. Gravel cyclist and dad when I’m not on the laptop.</p>
         </div>
         <div className="company-history">
@@ -72,8 +71,9 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="portfolio-section" aria-labelledby="recent-heading">
-        <h2 id="recent-heading" className="section-heading">Recent</h2>
+      <section className="portfolio-section" aria-labelledby="studio-heading">
+        <h2 id="studio-heading" className="section-heading">Bromander Studio</h2>
+        <p className="studio-intro">My studio for my own products, like Brain and Mumla.</p>
         <article className="tide-feature" aria-labelledby="tide-heading">
           <div className="tide-intro">
             <div>
@@ -122,6 +122,7 @@ const Index = () => {
             </div>
           </article>
         </div>
+        <p className="help-note">I sometimes help small teams build their products. <a href="mailto:me@simonbromander.com" onClick={() => trackEvent('social_link_click', { platform: 'Email', source: 'help-invitation' })}>Get in touch</a>.</p>
       </section>
 
       <section className="portfolio-section" aria-labelledby="writing-heading">
@@ -133,11 +134,11 @@ const Index = () => {
               <span className="post-source">Simon Bromander · LinkedIn</span>
               <h3>{post.title}</h3>
               <blockquote>“{post.quote}”</blockquote>
-              <div className="post-engagement" aria-label="Public engagement checked 29 October 2026">
+              {post.reactions !== null && <div className="post-engagement" aria-label="Public engagement checked 29 October 2026">
                 <span><ThumbsUp aria-hidden="true" />{post.reactions}<span className="sr-only"> reactions</span></span>
                 <span><MessageCircle aria-hidden="true" />{post.comments}<span className="sr-only"> comments</span></span>
                 {post.reposts !== null && <span><Repeat2 aria-hidden="true" />{post.reposts}<span className="sr-only"> reposts</span></span>}
-              </div>
+              </div>}
               <span className="post-read">Read the post <ArrowUpRight aria-hidden="true" /></span>
             </a>
           </article>)}

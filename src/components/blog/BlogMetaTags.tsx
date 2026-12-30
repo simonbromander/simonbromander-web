@@ -74,15 +74,15 @@ export function BlogMetaTags({ post }: BlogMetaTagsProps) {
     return () => {
       // Reset to default title and description
       document.title = 'Simon Bromander';
-      updateMetaTag('description', 'Product Design & Strategy Lead focusing on innovative design tools and processes');
+      updateMetaTag('description', 'Product and UX Lead at Fintower. I build products for accounting and finance, from customer problem to shipped product.');
       updateMetaTag('og:title', 'Simon Bromander');
-      updateMetaTag('og:description', 'Product Design & Strategy Lead focusing on innovative design tools and processes');
+      updateMetaTag('og:description', 'Product and UX Lead at Fintower. I build products for accounting and finance, from customer problem to shipped product.');
       updateMetaTag('og:type', 'website');
       updateMetaTag('og:url', 'https://simonbromander.com');
       updateMetaTag('og:image', getAbsoluteUrl('/og-image.png'));
       updateMetaTag('twitter:card', 'summary_large_image');
       updateMetaTag('twitter:title', 'Simon Bromander');
-      updateMetaTag('twitter:description', 'Product Design & Strategy Lead focusing on innovative design tools and processes');
+      updateMetaTag('twitter:description', 'Product and UX Lead at Fintower. I build products for accounting and finance, from customer problem to shipped product.');
       updateMetaTag('twitter:image', getAbsoluteUrl('/og-image.png'));
       
       // Remove article specific tags
